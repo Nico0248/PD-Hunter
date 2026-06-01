@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { BountyIssue } from "@/lib/types";
-import { formatBounty, formatDate, tierColors, frictionConfig, cn } from "@/lib/utils";
+import { formatBounty, formatDate, tierColors, frictionConfig, cn, bountySlug } from "@/lib/utils";
 import { motion } from "framer-motion";
 
 interface BountyCardProps {
@@ -80,7 +80,7 @@ export default function BountyCard({ bounty, index = 0 }: BountyCardProps) {
           </div>
         </div>
         <Link
-          href={`/bounty/${bounty.number}`}
+          href={`/bounty/${bountySlug(bounty.repository, bounty.number)}`}
           className="block"
         >
           <h3 className="font-semibold text-hacker-text leading-tight line-clamp-2 mb-2 hover:text-hacker-cyan transition-colors cursor-pointer">
@@ -105,6 +105,16 @@ export default function BountyCard({ bounty, index = 0 }: BountyCardProps) {
         <p className="text-sm text-hacker-text leading-relaxed">
           {intel.technical_hint}
         </p>
+        {intel.risk_warning && (
+          <div className="mt-4 rounded-lg border border-hacker-red/60 bg-hacker-red/10 p-3">
+            <div className="mb-1 text-xs font-mono font-bold uppercase text-hacker-red">
+              {intel.risk_level || "High"} Risk
+            </div>
+            <p className="text-xs leading-relaxed text-hacker-text">
+              {intel.risk_warning}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Card Footer */}
